@@ -58,9 +58,9 @@ Dùng timeit để đo hai giải pháp với k = n - 1
 
 | Kích thước | Giải pháp 1 (giây) | Giải pháp 2 (giây) | Số thao tác GP1 | Số thao tác GP2 |
 |---|---:|---:|---:|---:|
-| 10.000 | Chưa đo | Chưa đo | 99.990.000 | 10.000 |
-| 20.000 | Chưa đo | Chưa đo | 399.960.000 | 20.000 |
-| 40.000 | Chưa đo | Chưa đo | 1.599.960.000 | 40.000 |
+| 10000, k=9999 | 155ms | 61.9us | 49995000, lấy ct tính cs cộng n(n-1)/n | 20000, tính theo 2n |
+| 20000, k=19999 | 1.11s | 149us | 199990000	 | 40000 |
+| 40000, k=39999 | 4.87s | 396us | 799980000	 | 80000 |
 
 Phiên bản Python và máy đo: Ver Python 3.14.5
 Máy đo: Host Name:                 MSI
@@ -96,7 +96,7 @@ Virtual Memory: In Use:    18.313 MB
 
 | Tiêu chí | Giải pháp 1 | Giải pháp 2 |
 |---|---|---|
-| Thời gian (Big-O) | O(n²) | O(n) |
+| Thời gian (Big-O) | O(n²) vì bài tăng theo cấp số cộng (n^2-n)/2 | O(n) vì mỗi lần cắt bao nhiêu phần tử là từng ấy bước sao chép, cắt n mất n bước  |
 | Bộ nhớ phụ (Big-O) | O(n) | O(n) |
 | Kết quả đo | Chậm hơn khi số tài xế tăng | Nhanh hơn khi số tài xế tăng |
 | Dễ đọc, dễ bảo trì | Dễ hiểu vì làm giống thao tác thực tế | Ngắn gọn, cần hiểu cách cắt list |
@@ -104,7 +104,7 @@ Virtual Memory: In Use:    18.313 MB
 
 Giải pháp được chọn và lý do:
 
-Giải pháp 2 vì chỉ cần cắt và ghép danh sách một lần, thời gian O(n), cách này phù hợp hơn khi hệ thống phải xử lý tới 100.000 tài xế trong vòng 1 giây
+Giải pháp 2 vì chỉ cần cắt và ghép danh sách một lần, thời gian cũng ít hơn 3 lần với gp 1, chỉ cần dùng slice, rồi dùng join ghép lại, cũng khá dễ hiểu
 
 ## 6. Chạy tay
 
