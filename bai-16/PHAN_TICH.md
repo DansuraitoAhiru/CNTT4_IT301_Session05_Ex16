@@ -99,8 +99,8 @@ Virtual Memory: In Use:    18.313 MB
 | Thời gian (Big-O) | O(n²) vì bài tăng theo cấp số cộng (n^2-n)/2 | O(n) vì mỗi lần cắt bao nhiêu phần tử là từng ấy bước sao chép, cắt n mất n bước  |
 | Bộ nhớ phụ (Big-O) | O(n) | O(n) |
 | Kết quả đo | Chậm hơn khi số tài xế tăng | Nhanh hơn khi số tài xế tăng |
-| Dễ đọc, dễ bảo trì | Dễ hiểu vì làm giống thao tác thực tế | Ngắn gọn, cần hiểu cách cắt list |
-| Phù hợp với bối cảnh | Không phù hợp khi có 100.000 tài xế | Phù hợp vì xử lý nhanh với dữ liệu lớn |
+| Dễ đọc, dễ bảo trì | Có dễ hiểu, dùng pop(0) để lấy phần tử đầu rồi lại đặt về cuối, nma có vẻ rất lằng nhằng và mất công | Ngắn gọn, dùng sẵn slice để cắt list, rồi nối lại |
+| Phù hợp với bối cảnh | Không phù hợp khi có 100.000 tài xế | Phù hợp hơn |
 
 Giải pháp được chọn và lý do:
 
